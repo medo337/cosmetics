@@ -1,61 +1,46 @@
+import 'package:cosmetics_1/core/design/app_colors.dart';
 import 'package:cosmetics_1/core/logic/helper_methods.dart';
-import 'package:cosmetics_1/views/auth/create_acount.dart';
-import 'package:cosmetics_1/views/auth/create_password_view.dart';
-import 'package:cosmetics_1/views/auth/forget_password.dart';
-import 'package:cosmetics_1/views/auth/login.dart';
-import 'package:cosmetics_1/views/auth/on_boarding.dart';
+import 'package:cosmetics_1/features/cart/logic/cart_cubit.dart';
 import 'package:cosmetics_1/views/auth/splash.dart';
-
-import 'package:cosmetics_1/views/auth/verify_code_view.dart';
-import 'package:cosmetics_1/views/home/category.dart';
-import 'package:cosmetics_1/views/home/home.dart';
-import 'package:cosmetics_1/views/view.dart';
-
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 void main() {
-  runApp(MyApp());
+  runApp(const MyApp());
 }
 
-class MyApp extends StatefulWidget {
-  @override
-  State<MyApp> createState() => _MyAppState();
-}
-
-class _MyAppState extends State<MyApp> {
-  bool? isLight;
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-
-    return MaterialApp(
+    return BlocProvider(
+      create: (_) => CartCubit(),
+      child: MaterialApp(
       debugShowCheckedModeBanner: false,
       navigatorKey: navKey,
-      home: SplashView(),
-      // themeMode: isLight == null
-      //     ? ThemeMode.system
-      //     : isLight == true
-      //     ? ThemeMode.light
-      //     : ThemeMode.dark,
+      home: const SplashView(),
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Color(0xffD9D9D9)),
-        scaffoldBackgroundColor: Color(0xffD9D9D9),
-        appBarTheme: AppBarThemeData(centerTitle: true),
-        textTheme: TextTheme(bodyMedium: TextStyle(fontSize: 14)),
+        colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primaryPink),
+        scaffoldBackgroundColor: AppColors.scaffoldBg,
+        appBarTheme: const AppBarThemeData(centerTitle: true),
+        textTheme: const TextTheme(bodyMedium: TextStyle(fontSize: 14)),
         cardTheme: CardThemeData(
           color: Colors.white,
           elevation: 0,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(0)),
         ),
-        dividerTheme: DividerThemeData(color: Colors.red, thickness: 10),
+        dividerTheme: const DividerThemeData(color: AppColors.divider),
         filledButtonTheme: FilledButtonThemeData(
           style: FilledButton.styleFrom(
-            fixedSize: Size.fromHeight(52),
-            backgroundColor: Color(0xff1C3877),
-            disabledBackgroundColor: Color(0xff0063E6).withValues(alpha: .40),
-            disabledForegroundColor: Color(0xffD9D9D9),
+            fixedSize: const Size.fromHeight(52),
+            backgroundColor: AppColors.themeBlue,
+            disabledBackgroundColor: AppColors.themeDisabledBlue.withValues(
+              alpha: .40,
+            ),
+            disabledForegroundColor: AppColors.scaffoldBg,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadiusGeometry.circular(20),
+              borderRadius: BorderRadius.circular(20),
             ),
           ),
         ),
@@ -67,20 +52,6 @@ class _MyAppState extends State<MyApp> {
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
         ),
       ),
-
-      darkTheme: ThemeData(
-        scaffoldBackgroundColor: Colors.white,
-        textTheme: TextTheme(bodyMedium: TextStyle(fontSize: 14)),
-        cardTheme: CardThemeData(
-          color: Colors.red,
-          elevation: 0,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(0)),
-        ),
-        appBarTheme: AppBarThemeData(backgroundColor: Colors.transparent),
-        dividerTheme: DividerThemeData(color: Colors.red, thickness: 10),
-        inputDecorationTheme: InputDecorationThemeData(
-          border: OutlineInputBorder(),
-        ),
       ),
     );
   }

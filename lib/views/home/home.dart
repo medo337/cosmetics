@@ -1,4 +1,10 @@
+import 'package:cosmetics_1/core/design/app_colors.dart';
+import 'package:cosmetics_1/features/cart/data/cart_item.dart';
+import 'package:cosmetics_1/features/cart/logic/cart_cubit.dart';
+import 'package:cosmetics_1/features/cart/logic/cart_state.dart';
+import 'package:cosmetics_1/features/home/data/product_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 
 class HomePage extends StatefulWidget {
@@ -9,18 +15,8 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomeViewState extends State<HomePage> {
-  final list1 = [
-    _Model(title: "Face tint / lip tint", img: "assets/images/top_item1.jpg"),
-    _Model(title: "Athe Red lipstick", img: "assets/images/top_item2.jpg"),
-    _Model(title: "Mascara for lashes", img: "assets/images/top_item3.jpg"),
-    _Model(title: "Blemish cover", img: "assets/images/top_item4.jpg"),
-  ];
-  final list2 = [
-    _Model(title: "IDYLL Perfume", img: "assets/images/most_order_img1.jpg"),
-    _Model(title: "Hand Cream", img: "assets/images/most_order_img2.jpg"),
-    _Model(title: "Pink Lipstick", img: "assets/images/most_order_img3.jpg"),
-    _Model(title: "Cleansing Foam", img: "assets/images/most_order_img4.jpg"),
-  ];
+  final list1 = Product.topRatedProducts;
+  final list2 = Product.mostOrderedProducts;
 
   @override
   Widget build(BuildContext context) {
@@ -32,27 +28,27 @@ class _HomeViewState extends State<HomePage> {
             child: Column(
               children: [
                 TextFormField(
-                  cursorColor: Color(0xff434C6D),
+                  cursorColor: AppColors.navy,
                   decoration: InputDecoration(
                     hintText: "Search",
                     hintStyle: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
-                      color: Color(0xff8E8EA9),
+                      color: AppColors.hintText,
                     ),
                     suffixIcon: IconButton(
                       onPressed: () {},
                       icon: SvgPicture.asset(
-                        "assets/icons/search.svg",
+                        "assets/icons/search-icon.svg",
                         fit: BoxFit.scaleDown,
                       ),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(25),
-                      borderSide: BorderSide(color: Color(0xffB3B3C1)),
+                      borderSide: BorderSide(color: AppColors.searchBorder),
                     ),
                     focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(color: Color(0xffB3B3C1)),
+                      borderSide: BorderSide(color: AppColors.searchBorder),
                       borderRadius: BorderRadius.circular(25),
                     ),
                   ),
@@ -67,7 +63,7 @@ class _HomeViewState extends State<HomePage> {
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xff434C6D),
+                      color: AppColors.navy,
                     ),
                   ),
                 ),
@@ -92,7 +88,7 @@ class _HomeViewState extends State<HomePage> {
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xff434C6D),
+                      color: AppColors.navy,
                     ),
                   ),
                 ),
@@ -119,16 +115,10 @@ class _HomeViewState extends State<HomePage> {
   }
 }
 
-class _Model {
-  String title, img;
-
-  _Model({required this.title, required this.img});
-}
-
 class _Items extends StatelessWidget {
-  final _Model model;
+  final Product model;
 
-  const _Items({super.key, required this.model});
+  const _Items({required this.model});
 
   @override
   Widget build(BuildContext context) {
@@ -137,7 +127,7 @@ class _Items extends StatelessWidget {
       width: 176,
       padding: EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: Color(0xffD9D9D9),
+        color: AppColors.scaffoldBg,
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
           BoxShadow(color: Colors.black12, blurRadius: 8, offset: Offset(0, 3)),
@@ -163,17 +153,68 @@ class _Items extends StatelessWidget {
               Positioned(
                 right: 6,
                 top: 6,
-                child: Container(
-                  height: 32,
-                  width: 32,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: IconButton(
-                    onPressed: () {},
-                    icon: SvgPicture.asset("assets/icons/cart.svg"),
-                  ),
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Container(
+                      height: 32,
+                      width: 32,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: IconButton(
+                        onPressed: () {
+                          context.read<CartCubit>().addItem(
+                            CartItem(
+                              id: model.id,
+                              name: model.title,
+                              image: model.img,
+                              price: model.price,
+                            ),
+                          );
+                          ScaffoldMessenger.of(context)
+                            ..hideCurrentSnackBar()
+                            ..showSnackBar(
+                              SnackBar(
+                                content: Text('${model.title} added to cart'),
+                                duration: const Duration(seconds: 1),
+                              ),
+                            );
+                        },
+                        icon: SvgPicture.asset("assets/icons/my_cart.svg"),
+                      ),
+                    ),
+                    Positioned(
+                      top: -4,
+                      right: -4,
+                      child: BlocBuilder<CartCubit, CartState>(
+                        builder: (context, state) {
+                          if (state.totalCount == 0) {
+                            return const SizedBox.shrink();
+                          }
+                          return Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 4,
+                              vertical: 1,
+                            ),
+                            decoration: const BoxDecoration(
+                              color: AppColors.primaryPink,
+                              shape: BoxShape.circle,
+                            ),
+                            child: Text(
+                              '${state.totalCount}',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 9,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -184,7 +225,7 @@ class _Items extends StatelessWidget {
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
-              color: Color(0xff434C6D),
+              color: AppColors.navy,
             ),
           ),
           SizedBox(height: 3),
@@ -193,7 +234,7 @@ class _Items extends StatelessWidget {
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.bold,
-              color: Color(0xff70839C),
+              color: AppColors.priceText,
             ),
           ),
         ],

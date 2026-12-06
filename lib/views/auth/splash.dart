@@ -1,3 +1,4 @@
+import 'package:cosmetics_1/core/design/app_colors.dart';
 import 'package:cosmetics_1/core/logic/helper_methods.dart';
 import 'package:flutter/material.dart';
 import 'on_boarding.dart';
@@ -16,13 +17,13 @@ class _SplashViewState extends State<SplashView> {
   @override
   void initState(){
     super.initState();
-    goTo(page: On_BoardngView(),seconds: 2);
+    goTo(page: const OnBoardingView(), seconds: 2);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xffD9D9D9),
+      backgroundColor: AppColors.scaffoldBg,
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -38,7 +39,7 @@ class _SplashViewState extends State<SplashView> {
               'C O S M E T I C S',
 
               style: TextStyle(
-                color: Color(0xff434C6D),
+                color: AppColors.navy,
                 fontSize: 15,
                 fontWeight: FontWeight.bold,
               ),
@@ -47,7 +48,7 @@ class _SplashViewState extends State<SplashView> {
             Text(
               'the company for women',
               style: TextStyle(
-                color: Color(0xff434C6D),
+                color: AppColors.navy,
                 fontSize: 8,
                 fontWeight: FontWeight.w300,
               ),

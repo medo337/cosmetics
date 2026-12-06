@@ -1,17 +1,21 @@
+import 'package:cosmetics_1/core/design/app_colors.dart';
+import 'package:cosmetics_1/core/logic/helper_methods.dart';
+import 'package:cosmetics_1/core/widgets/app_button.dart';
+import 'package:cosmetics_1/views/view.dart';
 import 'package:flutter/material.dart';
 
-class verifyCodeView extends StatefulWidget {
-  const verifyCodeView({super.key});
+class RegisterVerifyCodeView extends StatefulWidget {
+  const RegisterVerifyCodeView({super.key});
 
   @override
-  State<verifyCodeView> createState() => _verifyCodeViewState();
+  State<RegisterVerifyCodeView> createState() => _RegisterVerifyCodeViewState();
 }
 
-class _verifyCodeViewState extends State<verifyCodeView> {
+class _RegisterVerifyCodeViewState extends State<RegisterVerifyCodeView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xffD9D9D9),
+      backgroundColor: AppColors.scaffoldBg,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
@@ -28,7 +32,7 @@ class _verifyCodeViewState extends State<verifyCodeView> {
               Text(
                 'Verify Code',
                 style: TextStyle(
-                  color: Color(0xff434C6D),
+                  color: AppColors.navy,
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
                 ),
@@ -37,7 +41,7 @@ class _verifyCodeViewState extends State<verifyCodeView> {
               Text(
                 'We just sent a 4-digit verification code to\n your email amramer522@gmail.com. Enter\n the code in the box below to continue.',
                 style: TextStyle(
-                  color: Color(0xff8E8EA9),
+                  color: AppColors.hintText,
                   fontSize: 14,
                   fontWeight: FontWeight.w400,
                 ),
@@ -45,15 +49,19 @@ class _verifyCodeViewState extends State<verifyCodeView> {
               SizedBox(height: 40),
               Align(
                 alignment: AlignmentDirectional.centerStart,
-
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 13),
-                  child: Text(
-                    'Edit the number',
-                    style: TextStyle(
-                      color: Color(0xffD75D72),
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
+                  child: GestureDetector(
+                    onTap: () {
+                      Navigator.pop(context);
+                    },
+                    child: Text(
+                      'Edit the number',
+                      style: TextStyle(
+                        color: AppColors.primaryPink,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ),
@@ -74,13 +82,13 @@ class _verifyCodeViewState extends State<verifyCodeView> {
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
                           borderSide: BorderSide(
-                            color: Color(0xffD95D76),
+                            color: AppColors.accentPink,
                           ),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
                           borderSide: BorderSide(
-                            color: Color(0xffD95D76),
+                            color: AppColors.accentPink,
                           )
                         )
                       ),
@@ -99,13 +107,13 @@ class _verifyCodeViewState extends State<verifyCodeView> {
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
                             borderSide: BorderSide(
-                              color: Color(0xffD95D76),
+                              color: AppColors.accentPink,
                             ),
                           ),
                           enabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(8),
                               borderSide: BorderSide(
-                                color: Color(0xffD95D76),
+                                color: AppColors.accentPink,
                               )
                           )
                       ),
@@ -124,13 +132,13 @@ class _verifyCodeViewState extends State<verifyCodeView> {
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
                             borderSide: BorderSide(
-                              color: Color(0xffD95D76),
+                              color: AppColors.accentPink,
                             ),
                           ),
                           enabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(8),
                               borderSide: BorderSide(
-                                color: Color(0xffD95D76),
+                                color: AppColors.accentPink,
                               )
                           )
                       ),
@@ -149,13 +157,13 @@ class _verifyCodeViewState extends State<verifyCodeView> {
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
                             borderSide: BorderSide(
-                              color: Color(0xffD95D76),
+                              color: AppColors.accentPink,
                             ),
                           ),
                           enabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(8),
                               borderSide: BorderSide(
-                                color: Color(0xffD95D76),
+                                color: AppColors.accentPink,
                               )
                           )
                       ),
@@ -177,7 +185,7 @@ class _verifyCodeViewState extends State<verifyCodeView> {
                           TextSpan(
                             text: "Didn't receive a code? ",
                             style: TextStyle(
-                              color: Color(0xff434C6D),
+                              color: AppColors.navy,
                               fontSize: 12,
                               fontWeight: FontWeight.w500
                             ),
@@ -185,7 +193,7 @@ class _verifyCodeViewState extends State<verifyCodeView> {
                           TextSpan(
                             text: 'Resend',
                             style: TextStyle(
-                              color: Color(0x72D75D72),
+                              color: AppColors.resendPink,
                               fontSize: 12,
                             ),
                           ),
@@ -196,7 +204,7 @@ class _verifyCodeViewState extends State<verifyCodeView> {
                     const Text(
                       '0:36',
                       style: TextStyle(
-                        color: Color(0xff9A9BB5),
+                        color: AppColors.mutedText,
                         fontSize: 10,
                       ),
                     ),
@@ -205,32 +213,92 @@ class _verifyCodeViewState extends State<verifyCodeView> {
           
               ),
               SizedBox(height: 113,),
-              SizedBox(
-                width: 268,
-                height: 65,
-                child: ElevatedButton(
-                  onPressed: () {},
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xffD75D72),
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(60),
-                    ),
-                  ),
-                  child: const Text(
-                    'Done',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
+              AppButton(
+                text: 'Done',
+                onPressed: () {
+                  showAccountActivatedDialog(context);
+                },
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+
+  void showAccountActivatedDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) {
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          child: Container(
+            width: 360,
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+            decoration: BoxDecoration(
+              color: AppColors.scaffoldBg,
+              borderRadius: BorderRadius.circular(30),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 85,
+                  height: 85,
+                  decoration: const BoxDecoration(
+                    color: AppColors.lightPink,
+                    shape: BoxShape.circle,
+                  ),
+                  padding: const EdgeInsets.all(7),
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      color: AppColors.primaryPink,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(
+                      Icons.check,
+                      color: Colors.white,
+                      size: 32,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 26),
+                const Text(
+                  'Account Activated!',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.navy,
+                  ),
+                ),
+                const SizedBox(height: 5),
+                const Text(
+                  'Congratulations! Your account\n'
+                  'has been successfully activated',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    height: 1.5,
+                    color: AppColors.hintText,
+                  ),
+                ),
+                const SizedBox(height: 26),
+                AppButton(
+                  text: 'Go to home',
+                  height: 60,
+                  onPressed: () {
+                    goTo(page: const HomeView());
+                  },
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

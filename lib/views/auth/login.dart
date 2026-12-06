@@ -1,5 +1,10 @@
+import 'package:cosmetics_1/core/design/app_colors.dart';
 import 'package:cosmetics_1/core/logic/helper_methods.dart';
+import 'package:cosmetics_1/core/widgets/app_button.dart';
+import 'package:cosmetics_1/core/widgets/app_text_field.dart';
 import 'package:cosmetics_1/views/auth/create_acount.dart';
+import 'package:cosmetics_1/views/auth/forget_password.dart';
+import 'package:cosmetics_1/views/view.dart';
 import 'package:flutter/material.dart';
 import 'package:country_code_picker/country_code_picker.dart';
 
@@ -17,11 +22,9 @@ class _LoginViewState extends State<LoginView> {
   bool obscurePassword = true;
 
   @override
-
   Widget build(BuildContext context) {
-    goTo(page: createAvcountView(),keepHistory: true);
     return Scaffold(
-      backgroundColor: const Color(0xffD9D9D9),
+      backgroundColor: AppColors.scaffoldBg,
 
       body: SafeArea(
         child: SingleChildScrollView(
@@ -65,7 +68,7 @@ class _LoginViewState extends State<LoginView> {
                 const Text(
                   'Login Now',
                   style: TextStyle(
-                    color: Color(0xff434C6D),
+                    color: AppColors.navy,
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
                   ),
@@ -77,7 +80,7 @@ class _LoginViewState extends State<LoginView> {
                 const Text(
                   'Please enter the details below to continue',
                   style: TextStyle(
-                    color: Color(0xff9A9BB5),
+                    color: AppColors.mutedText,
                     fontSize: 14,
                     fontWeight: FontWeight.w400,
                   ),
@@ -92,14 +95,12 @@ class _LoginViewState extends State<LoginView> {
                       height: 55.06,
                       width: 72.82,
                       decoration: BoxDecoration(
-                        border: Border.all(color: const Color(0xffAEB1C4)),
+                        border: Border.all(color: AppColors.borderGrey),
                         borderRadius: BorderRadius.circular(8),
                       ),
 
                       child: CountryCodePicker(
-                        onChanged: (country) {
-                          print(country.dialCode);
-                        },
+                        onChanged: (country) {},
 
                         initialSelection: 'EG',
 
@@ -113,7 +114,7 @@ class _LoginViewState extends State<LoginView> {
                         padding: EdgeInsets.zero,
 
                         textStyle: const TextStyle(
-                          color: Color(0xff62677F),
+                          color: AppColors.countryText,
 
                           fontSize: 11,
                         ),
@@ -123,45 +124,19 @@ class _LoginViewState extends State<LoginView> {
                     const SizedBox(width: 5),
 
                     Expanded(
-                      child: TextField(
+                      child: AppTextField(
                         keyboardType: TextInputType.phone,
-
-                        decoration: InputDecoration(
-                          labelText: 'Phone Number',
-                          hintText: '01020304050',
-                          labelStyle: const TextStyle(
-                            color: Color(0xff9A9BB5),
-                            fontSize: 14,
-                            fontWeight: FontWeight.w400
-                          ),
-
-                          floatingLabelStyle: const TextStyle(
-                            color: Color(0xff9A9BB5),
-                            fontSize: 14,
-                            fontWeight: FontWeight.w400,
-
-                          ),
-
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
-                            borderSide: const BorderSide(
-                              color: Color(0xffAEB1C4),
-                            ),
-                          ),
-
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
-                            borderSide: const BorderSide(
-                              color: Color(0xffAEB1C4),
-                            ),
-                          ),
-
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
-                            borderSide: const BorderSide(
-                              color: Color(0xffAEB1C4),
-                            ),
-                          ),
+                        labelText: 'Phone Number',
+                        hintText: '01020304050',
+                        labelStyle: const TextStyle(
+                          color: AppColors.mutedText,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w400,
+                        ),
+                        floatingLabelStyle: const TextStyle(
+                          color: AppColors.mutedText,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w400,
                         ),
                       ),
                     ),
@@ -171,45 +146,27 @@ class _LoginViewState extends State<LoginView> {
                 const SizedBox(height: 8),
 
                 // ================= PASSWORD =================
-                TextField(
+                AppTextField(
                   obscureText: obscurePassword,
-
-                  decoration: InputDecoration(
-                    hintText: 'Your Password',
-
-                    hintStyle: const TextStyle(
-                      color: Color(0xff9A9BB5),
-                      fontSize: 11,
-                    ),
-
-                    suffixIcon: IconButton(
-                      onPressed: () {
-                        setState(() {
-                          obscurePassword = !obscurePassword;
-                        });
-                      },
-
-                      icon: Icon(
-                        obscurePassword
-                            ? Icons.visibility_off_outlined
-                            : Icons.visibility_outlined,
-
-                        color: const Color(0xff8F93A9),
-
-                        size: 20,
-                      ),
-                    ),
-
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(6),
-
-                      borderSide: const BorderSide(color: Color(0xffAEB1C4)),
-                    ),
-
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(6),
-
-                      borderSide: const BorderSide(color: Color(0xffAEB1C4)),
+                  hintText: 'Your Password',
+                  hintStyle: const TextStyle(
+                    color: AppColors.mutedText,
+                    fontSize: 11,
+                  ),
+                  borderRadius: 6,
+                  focusedBorderRadius: 6,
+                  suffixIcon: IconButton(
+                    onPressed: () {
+                      setState(() {
+                        obscurePassword = !obscurePassword;
+                      });
+                    },
+                    icon: Icon(
+                      obscurePassword
+                          ? Icons.visibility_off_outlined
+                          : Icons.visibility_outlined,
+                      color: AppColors.iconGrey,
+                      size: 20,
                     ),
                   ),
                 ),
@@ -219,12 +176,14 @@ class _LoginViewState extends State<LoginView> {
                   alignment: AlignmentDirectional.centerEnd,
 
                   child: TextButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      goTo(page: const ForgotPasswordView(), keepHistory: true);
+                    },
 
                     child: const Text(
                       'Forget Password?',
 
-                      style: TextStyle(color: Color(0xffD95D76), fontSize: 10),
+                      style: TextStyle(color: AppColors.accentPink, fontSize: 10),
                     ),
                   ),
                 ),
@@ -232,28 +191,14 @@ class _LoginViewState extends State<LoginView> {
                 const SizedBox(height: 15),
 
                 // ================= LOGIN BUTTON =================
-                SizedBox(
-                  width: 268,
-                  height: 65,
-
-                  child: ElevatedButton(
-                    onPressed: () {},
-
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xffD95D76),
-
-                      elevation: 0,
-
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(60),
-                      ),
-                    ),
-
-                    child: const Text(
-                      'Login',
-                      style: TextStyle(color: Colors.white, fontSize: 13),
-                    ),
-                  ),
+                AppButton(
+                  text: 'Login',
+                  backgroundColor: AppColors.accentPink,
+                  fontSize: 13,
+                  fontWeight: FontWeight.normal,
+                  onPressed: () {
+                    goTo(page: const HomeView());
+                  },
                 ),
 
                 const SizedBox(height: 65),
@@ -265,15 +210,17 @@ class _LoginViewState extends State<LoginView> {
                   children: [
                     const Text(
                       "Don't have an account? ",
-                      style: TextStyle(color: Color(0xff737791), fontSize: 10),
+                      style: TextStyle(color: AppColors.subtleText, fontSize: 10),
                     ),
                     SizedBox(width: 0,),
                     TextButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        goTo(page: const CreateAccountView(), keepHistory: true);
+                      },
                       child: const Text(
                         'Register',
                         style: TextStyle(
-                          color: Color(0xffD95D76),
+                          color: AppColors.accentPink,
                           fontSize: 10,
                         ),
                       ),

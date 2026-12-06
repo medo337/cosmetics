@@ -1,22 +1,28 @@
+import 'package:cosmetics_1/core/design/app_colors.dart';
+import 'package:cosmetics_1/core/logic/helper_methods.dart';
+import 'package:cosmetics_1/core/widgets/app_button.dart';
+import 'package:cosmetics_1/core/widgets/app_text_field.dart';
+import 'package:cosmetics_1/views/auth/login.dart';
+import 'package:cosmetics_1/views/auth/verify_code.dart';
 import 'package:flutter/material.dart';
 import 'package:country_code_picker/country_code_picker.dart';
 
 
-class createAvcountView extends StatefulWidget {
-  const createAvcountView({super.key});
+class CreateAccountView extends StatefulWidget {
+  const CreateAccountView({super.key});
 
   @override
-  State<createAvcountView> createState() => _createAvcountViewState();
+  State<CreateAccountView> createState() => _CreateAccountViewState();
 }
 
-class _createAvcountViewState extends State<createAvcountView> {
+class _CreateAccountViewState extends State<CreateAccountView> {
   bool obscurePassword = true;
 
   @override
   Widget build(BuildContext context) {
 
     return Scaffold(
-      backgroundColor: Color(0xffD9D9D9),
+      backgroundColor: AppColors.scaffoldBg,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
@@ -35,7 +41,7 @@ class _createAvcountViewState extends State<createAvcountView> {
                 Text(
                   'Create Account',
                   style: TextStyle(
-                    color: Color(0xff434C6D),
+                    color: AppColors.navy,
                     fontSize: 24,
                     fontWeight: FontWeight.w700,
                   ),
@@ -43,94 +49,38 @@ class _createAvcountViewState extends State<createAvcountView> {
                 SizedBox(height: 40,),
                 Padding(
                   padding: const EdgeInsets.all(16),
-                  child: Expanded(
-                    child: TextField(
-                      keyboardType: TextInputType.phone,
-
-                      decoration: InputDecoration(
-                        labelText: 'Your Name',
-                        hintText: 'Sara Samer',
-                        labelStyle: const TextStyle(
-                            color: Color(0xff9A9BB5),
-                            fontSize: 14,
-                            fontWeight: FontWeight.w400
-                        ),
-
-                        floatingLabelStyle: const TextStyle(
-                          color: Color(0xff9A9BB5),
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-
-                        ),
-
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8),
-                          borderSide: const BorderSide(
-                            color: Color(0xffAEB1C4),
-                          ),
-                        ),
-
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8),
-                          borderSide: const BorderSide(
-                            color: Color(0xffAEB1C4),
-                          ),
-                        ),
-
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8),
-                          borderSide: const BorderSide(
-                            color: Color(0xffAEB1C4),
-                          ),
-                        ),
-                      ),
+                  child: AppTextField(
+                    keyboardType: TextInputType.name,
+                    labelText: 'Your Name',
+                    hintText: 'Sara Samer',
+                    labelStyle: const TextStyle(
+                      color: AppColors.mutedText,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                    ),
+                    floatingLabelStyle: const TextStyle(
+                      color: AppColors.mutedText,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
                     ),
                   ),
                 ),
                 SizedBox(height: 25,),
                 Padding(
                   padding: const EdgeInsets.all(16),
-                  child: Expanded(
-                    child: TextField(
-                      keyboardType: TextInputType.phone,
-
-                      decoration: InputDecoration(
-                        labelText: 'Email ',
-                        hintText: 'amramer522@gmail.com',
-                        labelStyle: const TextStyle(
-                            color: Color(0xff9A9BB5),
-                            fontSize: 14,
-                            fontWeight: FontWeight.w400
-                        ),
-
-                        floatingLabelStyle: const TextStyle(
-                          color: Color(0xff9A9BB5),
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-
-                        ),
-
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8),
-                          borderSide: const BorderSide(
-                            color: Color(0xffAEB1C4),
-                          ),
-                        ),
-
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8),
-                          borderSide: const BorderSide(
-                            color: Color(0xffAEB1C4),
-                          ),
-                        ),
-
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8),
-                          borderSide: const BorderSide(
-                            color: Color(0xffAEB1C4),
-                          ),
-                        ),
-                      ),
+                  child: AppTextField(
+                    keyboardType: TextInputType.emailAddress,
+                    labelText: 'Email ',
+                    hintText: 'amramer522@gmail.com',
+                    labelStyle: const TextStyle(
+                      color: AppColors.mutedText,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                    ),
+                    floatingLabelStyle: const TextStyle(
+                      color: AppColors.mutedText,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
                     ),
                   ),
                 ),
@@ -143,14 +93,12 @@ class _createAvcountViewState extends State<createAvcountView> {
                         height: 55.06,
                         width: 72.82,
                         decoration: BoxDecoration(
-                          border: Border.all(color: const Color(0xffAEB1C4)),
+                          border: Border.all(color: AppColors.borderGrey),
                           borderRadius: BorderRadius.circular(8),
                         ),
 
                         child: CountryCodePicker(
-                          onChanged: (country) {
-                            print(country.dialCode);
-                          },
+                          onChanged: (country) {},
 
                           initialSelection: 'EG',
 
@@ -164,7 +112,7 @@ class _createAvcountViewState extends State<createAvcountView> {
                           padding: EdgeInsets.zero,
 
                           textStyle: const TextStyle(
-                            color: Color(0xff62677F),
+                            color: AppColors.countryText,
 
                             fontSize: 11,
                           ),
@@ -173,45 +121,19 @@ class _createAvcountViewState extends State<createAvcountView> {
 
                       const SizedBox(width: 5),
                       Expanded(
-                        child: TextField(
+                        child: AppTextField(
                           keyboardType: TextInputType.phone,
-
-                          decoration: InputDecoration(
-                            labelText: 'Phone Number',
-                            hintText: '01020304050',
-                            labelStyle: const TextStyle(
-                                color: Color(0xff9A9BB5),
-                                fontSize: 14,
-                                fontWeight: FontWeight.w400
-                            ),
-
-                            floatingLabelStyle: const TextStyle(
-                              color: Color(0xff9A9BB5),
-                              fontSize: 14,
-                              fontWeight: FontWeight.w400,
-
-                            ),
-
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8),
-                              borderSide: const BorderSide(
-                                color: Color(0xffAEB1C4),
-                              ),
-                            ),
-
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8),
-                              borderSide: const BorderSide(
-                                color: Color(0xffAEB1C4),
-                              ),
-                            ),
-
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8),
-                              borderSide: const BorderSide(
-                                color: Color(0xffAEB1C4),
-                              ),
-                            ),
+                          labelText: 'Phone Number',
+                          hintText: '01020304050',
+                          labelStyle: const TextStyle(
+                            color: AppColors.mutedText,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w400,
+                          ),
+                          floatingLabelStyle: const TextStyle(
+                            color: AppColors.mutedText,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w400,
                           ),
                         ),
                       ),
@@ -221,116 +143,69 @@ class _createAvcountViewState extends State<createAvcountView> {
                 SizedBox(height: 0,),
                 Padding(
                   padding: const EdgeInsets.all(16),
-                  child: TextField(
+                  child: AppTextField(
                     obscureText: obscurePassword,
-
-                    decoration: InputDecoration(
-                      hintText: 'Create your password',
-
-                      hintStyle: const TextStyle(
-                        color: Color(0xff9A9BB5),
-                        fontSize: 11,
-                      ),
-
-                      suffixIcon: IconButton(
-                        onPressed: () {
-                          setState(() {
-                            obscurePassword = !obscurePassword;
-                          });
-                        },
-
-                        icon: Icon(
-                          obscurePassword
-                              ? Icons.visibility_off_outlined
-                              : Icons.visibility_outlined,
-
-                          color: const Color(0xff8F93A9),
-
-                          size: 20,
-                        ),
-                      ),
-
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(6),
-
-                        borderSide: const BorderSide(color: Color(0xffAEB1C4)),
-                      ),
-
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(6),
-
-                        borderSide: const BorderSide(color: Color(0xffAEB1C4)),
+                    hintText: 'Create your password',
+                    hintStyle: const TextStyle(
+                      color: AppColors.mutedText,
+                      fontSize: 11,
+                    ),
+                    borderRadius: 6,
+                    focusedBorderRadius: 6,
+                    suffixIcon: IconButton(
+                      onPressed: () {
+                        setState(() {
+                          obscurePassword = !obscurePassword;
+                        });
+                      },
+                      icon: Icon(
+                        obscurePassword
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
+                        color: AppColors.iconGrey,
+                        size: 20,
                       ),
                     ),
                   ),
                 ),
-                 Padding(
+                Padding(
                   padding: const EdgeInsets.all(16),
-                  child: TextField(
+                  child: AppTextField(
                     obscureText: obscurePassword,
-
-                    decoration: InputDecoration(
-                      hintText: 'Confirm password',
-
-                      hintStyle: const TextStyle(
-                        color: Color(0xff9A9BB5),
-                        fontSize: 11,
-                      ),
-
-                      suffixIcon: IconButton(
-                        onPressed: () {
-                          setState(() {
-                            obscurePassword = !obscurePassword;
-                          });
-                        },
-                        // visibility_outlined
-                        icon: Icon(
-                          obscurePassword
-                              ? Icons.visibility_outlined
-                              : Icons.visibility_off_outlined,
-
-                          color: const Color(0xff8F93A9),
-
-                          size: 20,
-                        ),
-                      ),
-
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(6),
-
-                        borderSide: const BorderSide(color: Color(0xffAEB1C4)),
-                      ),
-
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(6),
-
-                        borderSide: const BorderSide(color: Color(0xffAEB1C4)),
+                    hintText: 'Confirm password',
+                    hintStyle: const TextStyle(
+                      color: AppColors.mutedText,
+                      fontSize: 11,
+                    ),
+                    borderRadius: 6,
+                    focusedBorderRadius: 6,
+                    suffixIcon: IconButton(
+                      onPressed: () {
+                        setState(() {
+                          obscurePassword = !obscurePassword;
+                        });
+                      },
+                      icon: Icon(
+                        obscurePassword
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined,
+                        color: AppColors.iconGrey,
+                        size: 20,
                       ),
                     ),
                   ),
                 ),
-                SizedBox(
-                  width: 268,
-                  height: 65,
-
-                  child: ElevatedButton(
-                    onPressed: () {},
-
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xffD95D76),
-
-                      elevation: 0,
-
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(60),
-                      ),
-                    ),
-
-                    child: const Text(
-                      'Next',
-                      style: TextStyle(color: Colors.white, fontSize: 13),
-                    ),
-                  ),
+                AppButton(
+                  text: 'Next',
+                  backgroundColor: AppColors.accentPink,
+                  fontSize: 13,
+                  fontWeight: FontWeight.normal,
+                  onPressed: () {
+                    goTo(
+                      page: const RegisterVerifyCodeView(),
+                      keepHistory: true,
+                    );
+                  },
                 ),
                 SizedBox(height: 20,),
                 Row(
@@ -339,15 +214,17 @@ class _createAvcountViewState extends State<createAvcountView> {
                   children: [
                     const Text(
                       "Have an account? ",
-                      style: TextStyle(color: Color(0xff737791), fontSize: 10),
+                      style: TextStyle(color: AppColors.subtleText, fontSize: 10),
                     ),
                     SizedBox(width: 0,),
                     TextButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        goTo(page: const LoginView());
+                      },
                       child: const Text(
                         'Login',
                         style: TextStyle(
-                          color: Color(0xffD95D76),
+                          color: AppColors.accentPink,
                           fontSize: 10,
                         ),
                       ),

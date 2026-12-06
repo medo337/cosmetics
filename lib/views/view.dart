@@ -1,9 +1,12 @@
+import 'package:cosmetics_1/core/design/app_colors.dart';
+import 'package:cosmetics_1/features/cart/logic/cart_cubit.dart';
+import 'package:cosmetics_1/features/cart/logic/cart_state.dart';
 import 'package:cosmetics_1/views/home/category.dart';
 import 'package:cosmetics_1/views/home/home.dart';
 import 'package:cosmetics_1/views/home/my_cart.dart';
 import 'package:cosmetics_1/views/home/profile.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -15,7 +18,7 @@ class HomeView extends StatefulWidget {
 }
 
 class _HomeViewState extends State<HomeView> {
-  int currentPage = 2;
+  int currentPage = 0;
 
   // final titles = ['Home', 'Category', 'My_Cart', 'Profile'];
   final icons = ['home.svg', 'category.svg', 'my_cart.svg', 'profile.svg'];
@@ -34,7 +37,7 @@ class _HomeViewState extends State<HomeView> {
 
             selectedIndex: currentPage,
             tabMargin: EdgeInsets.symmetric(vertical: 16),
-            backgroundColor: Color(0xffD9D9D9),
+            backgroundColor: AppColors.scaffoldBg,
             activeColor: Colors.white,
             iconSize: 24,
             textSize: 12,
@@ -49,10 +52,59 @@ class _HomeViewState extends State<HomeView> {
               pages.length,
                   (index) => GButton(
                 icon: Icons.home,
-                leading: SvgPicture.asset(
-                  'assets/icons/${icons[index]}',
-                  color: currentPage == index ? Color(0xffD75D72) : null,
-                ),
+                leading: index == 2
+                    ? Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          SvgPicture.asset(
+                            'assets/icons/${icons[index]}',
+                            colorFilter: currentPage == index
+                                ? const ColorFilter.mode(
+                                    AppColors.primaryPink,
+                                    BlendMode.srcIn,
+                                  )
+                                : null,
+                          ),
+                          Positioned(
+                            top: -6,
+                            right: -8,
+                            child: BlocBuilder<CartCubit, CartState>(
+                              builder: (context, state) {
+                                if (state.totalCount == 0) {
+                                  return const SizedBox.shrink();
+                                }
+                                return Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 5,
+                                    vertical: 1,
+                                  ),
+                                  decoration: const BoxDecoration(
+                                    color: AppColors.primaryPink,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Text(
+                                    '${state.totalCount}',
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                        ],
+                      )
+                    : SvgPicture.asset(
+                        'assets/icons/${icons[index]}',
+                        colorFilter: currentPage == index
+                            ? const ColorFilter.mode(
+                                AppColors.primaryPink,
+                                BlendMode.srcIn,
+                              )
+                            : null,
+                      ),
                 // text: titles[index],
                 // margin: currentPage == 0 && index == 0
                 //     ? EdgeInsetsDirectional.only(start: 6)

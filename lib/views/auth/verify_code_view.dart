@@ -1,3 +1,7 @@
+import 'package:cosmetics_1/core/design/app_colors.dart';
+import 'package:cosmetics_1/core/logic/helper_methods.dart';
+import 'package:cosmetics_1/core/widgets/app_back_button.dart';
+import 'package:cosmetics_1/core/widgets/app_button.dart';
 import 'package:flutter/material.dart';
 import 'create_password_view.dart';
 
@@ -18,7 +22,7 @@ class _VerifyCodeViewState extends State<VerifyCodeView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xffD9D9D9),
+      backgroundColor: AppColors.scaffoldBg,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
@@ -28,27 +32,7 @@ class _VerifyCodeViewState extends State<VerifyCodeView> {
                 SizedBox(height: 40),
 
                 // Back Button
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: GestureDetector(
-                    onTap: () {
-                      Navigator.pop(context);
-                    },
-                    child: Container(
-                      width: 30.41,
-                      height: 31.69,
-                      decoration: BoxDecoration(
-                        color: Color(0x0D101010),
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(
-                        Icons.arrow_back_ios_new,
-                        size: 20,
-                        color: Color(0xff101010),
-                      ),
-                    ),
-                  ),
-                ),
+                const AppBackButton(),
 
                 SizedBox(height: 15),
 
@@ -67,7 +51,7 @@ class _VerifyCodeViewState extends State<VerifyCodeView> {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xff434C6D),
+                    color: AppColors.navy,
                   ),
                 ),
 
@@ -83,7 +67,7 @@ class _VerifyCodeViewState extends State<VerifyCodeView> {
                     fontSize: 14,
                     fontWeight: FontWeight.w400,
                     height: 1.6,
-                    color: Color(0xff8E8EA9),
+                    color: AppColors.hintText,
                   ),
                 ),
 
@@ -100,7 +84,7 @@ class _VerifyCodeViewState extends State<VerifyCodeView> {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xffD75D72),
+                        color: AppColors.primaryPink,
                       ),
                     ),
                   ),
@@ -132,7 +116,7 @@ class _VerifyCodeViewState extends State<VerifyCodeView> {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
-                        color: Color(0xff434C6D),
+                        color: AppColors.navy,
                       ),
                     ),
 
@@ -144,7 +128,7 @@ class _VerifyCodeViewState extends State<VerifyCodeView> {
                         'Resend',
                         style: TextStyle(
                           fontSize: 12,
-                          color: Color(0x72D75D72),
+                          color: AppColors.resendPink,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -157,7 +141,7 @@ class _VerifyCodeViewState extends State<VerifyCodeView> {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
-                        color: Color(0xff8E8EA9),
+                        color: AppColors.hintText,
                       ),
                     ),
                   ],
@@ -166,35 +150,11 @@ class _VerifyCodeViewState extends State<VerifyCodeView> {
                 SizedBox(height: 113),
 
                 // Done Button
-                SizedBox(
-                  width: 268,
-                  height: 65,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const CreatePasswordView(),
-                        ),
-                      );
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Color(0xffD75D72),
-                      foregroundColor: Colors.white,
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(60),
-                      ),
-                    ),
-                    child: Text(
-                      'Done',
-                      style: TextStyle(
-                        color: Color(0xffFFFFFF),
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
+                AppButton(
+                  text: 'Done',
+                  onPressed: () {
+                    goTo(page: const CreatePasswordView(), keepHistory: true);
+                  },
                 ),
               ],
             ),
@@ -213,11 +173,11 @@ class _VerifyCodeViewState extends State<VerifyCodeView> {
         textAlign: TextAlign.center,
         keyboardType: TextInputType.number,
         maxLength: 1,
-        cursorColor: Color(0xffD75D72),
+        cursorColor: AppColors.primaryPink,
         style: TextStyle(
           fontSize: 14,
           fontWeight: FontWeight.w500,
-          color: Color(0xff434C6D),
+          color: AppColors.navy,
         ),
         decoration: InputDecoration(
           counterText: '',
@@ -225,13 +185,13 @@ class _VerifyCodeViewState extends State<VerifyCodeView> {
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(7),
             borderSide: BorderSide(
-              color: Color(0x665A669066),
+              color: AppColors.borderMuted,
             ),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(7),
             borderSide: BorderSide(
-              color: Color(0xffD75D72),
+              color: AppColors.primaryPink,
             ),
           ),
         ),

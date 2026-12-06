@@ -1,3 +1,9 @@
+import 'package:cosmetics_1/core/design/app_colors.dart';
+import 'package:cosmetics_1/core/logic/helper_methods.dart';
+import 'package:cosmetics_1/core/widgets/app_back_button.dart';
+import 'package:cosmetics_1/core/widgets/app_button.dart';
+import 'package:cosmetics_1/core/widgets/app_text_field.dart';
+import 'package:cosmetics_1/views/auth/login.dart';
 import 'package:flutter/material.dart';
 
 class CreatePasswordView extends StatefulWidget {
@@ -19,7 +25,7 @@ class _CreatePasswordViewState extends State<CreatePasswordView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xffD9D9D9),
+      backgroundColor: AppColors.scaffoldBg,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
@@ -29,27 +35,7 @@ class _CreatePasswordViewState extends State<CreatePasswordView> {
                 SizedBox(height: 40),
 
                 // Back Button
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: GestureDetector(
-                    onTap: () {
-                      Navigator.pop(context);
-                    },
-                    child: Container(
-                      width: 30.41,
-                      height: 31.69,
-                      decoration: BoxDecoration(
-                        color: Color(0x0D101010),
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(
-                        Icons.arrow_back_ios_new,
-                        size: 20,
-                        color: Color(0xff101010),
-                      ),
-                    ),
-                  ),
-                ),
+                const AppBackButton(),
 
                 SizedBox(height: 15),
 
@@ -64,7 +50,7 @@ class _CreatePasswordViewState extends State<CreatePasswordView> {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xff434C6D),
+                    color: AppColors.navy,
                   ),
                 ),
 
@@ -79,123 +65,90 @@ class _CreatePasswordViewState extends State<CreatePasswordView> {
                     fontSize: 14,
                     fontWeight: FontWeight.w400,
                     height: 1.6,
-                    color: Color(0xff8E8EA9),
+                    color: AppColors.hintText,
                   ),
                 ),
 
                 SizedBox(height: 80),
 
                 // New Password
-                TextField(
+                AppTextField(
                   controller: passwordController,
                   obscureText: hidePassword,
-                  cursorColor: Color(0xff8E8EA9),
-                  decoration: InputDecoration(
-                    hintText: 'New password',
-                    hintStyle: TextStyle(
-                      fontSize: 12,
-                      color: Color(0xff8E8EA9),
-                      fontWeight: FontWeight.w400,
-                    ),
-                    suffixIcon: IconButton(
-                      onPressed: () {
-                        setState(() {
-                          hidePassword = !hidePassword;
-                        });
-                      },
-                      icon: Icon(
-                        hidePassword
-                            ? Icons.visibility_outlined
-                            : Icons.visibility_off_outlined,
-                        size: 18,
-                        color: Color(0xff8E8EA9),
-                      ),
-                    ),
-                    contentPadding: EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 13,
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      borderSide: BorderSide(color: Color(0xffB9C0D5)),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(7),
-                      borderSide: BorderSide(color: Color(0xffB9C0D5)),
+                  cursorColor: AppColors.hintText,
+                  hintText: 'New password',
+                  hintStyle: TextStyle(
+                    fontSize: 12,
+                    color: AppColors.hintText,
+                    fontWeight: FontWeight.w400,
+                  ),
+                  suffixIcon: IconButton(
+                    onPressed: () {
+                      setState(() {
+                        hidePassword = !hidePassword;
+                      });
+                    },
+                    icon: Icon(
+                      hidePassword
+                          ? Icons.visibility_outlined
+                          : Icons.visibility_off_outlined,
+                      size: 18,
+                      color: AppColors.hintText,
                     ),
                   ),
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 13,
+                  ),
+                  enabledBorderColor: AppColors.borderLight,
+                  focusedBorderColor: AppColors.borderLight,
+                  focusedBorderRadius: 7,
                 ),
 
                 SizedBox(height: 12),
 
                 // Confirm Password
-                TextField(
+                AppTextField(
                   controller: confirmPasswordController,
                   obscureText: hideConfirmPassword,
-                  cursorColor: Color(0xff8E8EA9),
-                  decoration: InputDecoration(
-                    hintText: 'Confirm password',
-                    hintStyle: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w400,
-                      color: Color(0xff8E8EA9),
-                    ),
-                    suffixIcon: IconButton(
-                      onPressed: () {
-                        setState(() {
-                          hideConfirmPassword = !hideConfirmPassword;
-                        });
-                      },
-                      icon: Icon(
-                        hideConfirmPassword
-                            ? Icons.visibility_off_outlined
-                            : Icons.visibility_outlined,
-                        size: 18,
-                        color: Color(0xff8E8EA9),
-                      ),
-                    ),
-                    contentPadding: EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 13,
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      borderSide: BorderSide(color: Color(0xffB9C0D5)),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(7),
-                      borderSide: BorderSide(color: Color(0xffB9C0D5)),
+                  cursorColor: AppColors.hintText,
+                  hintText: 'Confirm password',
+                  hintStyle: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.hintText,
+                  ),
+                  suffixIcon: IconButton(
+                    onPressed: () {
+                      setState(() {
+                        hideConfirmPassword = !hideConfirmPassword;
+                      });
+                    },
+                    icon: Icon(
+                      hideConfirmPassword
+                          ? Icons.visibility_off_outlined
+                          : Icons.visibility_outlined,
+                      size: 18,
+                      color: AppColors.hintText,
                     ),
                   ),
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 13,
+                  ),
+                  enabledBorderColor: AppColors.borderLight,
+                  focusedBorderColor: AppColors.borderLight,
+                  focusedBorderRadius: 7,
                 ),
 
                 SizedBox(height: 71.88),
 
                 // Confirm Button
-                SizedBox(
-                  width: 268,
-                  height: 65,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      showPasswordCreatedDialog(context);
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Color(0xffD75D72),
-                      foregroundColor: Colors.white,
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(60),
-                      ),
-                    ),
-                    child: Text(
-                      'Confirm',
-                      style: TextStyle(
-                        color: Color(0xffFFFFFF),
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
+                AppButton(
+                  text: 'Confirm',
+                  onPressed: () {
+                    showPasswordCreatedDialog(context);
+                  },
                 ),
               ],
             ),
@@ -210,7 +163,6 @@ class _CreatePasswordViewState extends State<CreatePasswordView> {
       context: context,
       barrierDismissible: false,
       builder: (context) {
-        SizedBox(height: 30);
         return Dialog(
           backgroundColor: Colors.transparent,
           elevation: 0,
@@ -219,7 +171,7 @@ class _CreatePasswordViewState extends State<CreatePasswordView> {
             height: 343,
             padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
             decoration: BoxDecoration(
-              color: Color(0xffD9D9D9),
+              color: AppColors.scaffoldBg,
               borderRadius: BorderRadius.circular(30),
             ),
             child: Column(
@@ -230,13 +182,13 @@ class _CreatePasswordViewState extends State<CreatePasswordView> {
                   width: 85,
                   height: 85,
                   decoration: BoxDecoration(
-                    color: Color(0xffE9A1AF),
+                    color: AppColors.lightPink,
                     shape: BoxShape.circle,
                   ),
                   padding: EdgeInsets.all(7),
                   child: Container(
                     decoration: BoxDecoration(
-                      color: Color(0xffD75D72),
+                      color: AppColors.primaryPink,
                       shape: BoxShape.circle,
                     ),
                     child: Icon(Icons.check, color: Colors.white, size: 32),
@@ -252,7 +204,7 @@ class _CreatePasswordViewState extends State<CreatePasswordView> {
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xff434C6D),
+                    color: AppColors.navy,
                   ),
                 ),
 
@@ -267,38 +219,19 @@ class _CreatePasswordViewState extends State<CreatePasswordView> {
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
                     height: 1.5,
-                    color: Color(0xff8E8EA9),
+                    color: AppColors.hintText,
                   ),
                 ),
 
                 SizedBox(height: 26),
 
                 // Return Button
-                SizedBox(
-                  width: 268,
+                AppButton(
+                  text: 'Return to login',
                   height: 60,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Color(0xffD75D72),
-                      foregroundColor: Colors.white,
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(60),
-                      ),
-                    ),
-                    child: Text(
-                      'Return to login',
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Color(0xffFFFFFF),
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-
-                  ),
+                  onPressed: () {
+                    goTo(page: const LoginView());
+                  },
                 ),
                 SizedBox(height: 2,)
               ],

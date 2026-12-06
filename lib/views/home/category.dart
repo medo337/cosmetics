@@ -1,3 +1,4 @@
+import 'package:cosmetics_1/core/design/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -22,7 +23,7 @@ class _CategoriesViewState extends State<CategoryView> {
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 150,
-        backgroundColor: Color(0xffD9D9D9),
+        backgroundColor: AppColors.scaffoldBg,
         surfaceTintColor: Colors.transparent,
         title: Column(
           children: [
@@ -31,18 +32,18 @@ class _CategoriesViewState extends State<CategoryView> {
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
-                color: Color(0xff434C6D),
+                color: AppColors.navy,
               ),
             ),
             SizedBox(height: 24),
             TextFormField(
-              cursorColor: Color(0xff434C6D),
+              cursorColor: AppColors.navy,
               decoration: InputDecoration(
                 hintText: "Search",
                 hintStyle: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
-                  color: Color(0xff8E8EA9),
+                  color: AppColors.hintText,
                 ),
                 suffixIcon: IconButton(
                   onPressed: () {},
@@ -53,10 +54,10 @@ class _CategoriesViewState extends State<CategoryView> {
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(25),
-                  borderSide: BorderSide(color: Color(0xffB3B3C1)),
+                  borderSide: BorderSide(color: AppColors.searchBorder),
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Color(0xffB3B3C1)),
+                  borderSide: BorderSide(color: AppColors.searchBorder),
                   borderRadius: BorderRadius.circular(25),
                 ),
               ),
@@ -89,7 +90,7 @@ class _CategoriesModel {
 class _Items extends StatelessWidget {
   final _CategoriesModel model;
 
-  const _Items({super.key, required this.model});
+  const _Items({required this.model});
 
   @override
   Widget build(BuildContext context) {
@@ -115,13 +116,13 @@ class _Items extends StatelessWidget {
             style: TextStyle(
               fontWeight: FontWeight.w600,
               fontSize: 14,
-              color: Color(0xff434C6D),
+              color: AppColors.navy,
             ),
           ),
           trailing: SvgPicture.asset("assets/icons/forward.svg"),
         ),
         SizedBox(height: 31),
-        Divider(color: Color(0x80B3B3C1),),
+        Divider(color: AppColors.divider,),
       ],
     );
   }

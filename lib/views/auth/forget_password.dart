@@ -1,3 +1,8 @@
+import 'package:cosmetics_1/core/design/app_colors.dart';
+import 'package:cosmetics_1/core/logic/helper_methods.dart';
+import 'package:cosmetics_1/core/widgets/app_back_button.dart';
+import 'package:cosmetics_1/core/widgets/app_button.dart';
+import 'package:cosmetics_1/core/widgets/app_text_field.dart';
 import 'package:flutter/material.dart';
 import 'verify_code_view.dart';
 
@@ -18,7 +23,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xffD9D9D9),
+      backgroundColor: AppColors.scaffoldBg,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
@@ -28,27 +33,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                 SizedBox(height: 40),
 
                 // Back Button
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: GestureDetector(
-                    onTap: () {
-                      Navigator.pop(context);
-                    },
-                    child: Container(
-                      width: 30.41,
-                      height: 31.69,
-                      decoration: BoxDecoration(
-                        color: Color(0x0D1010100D),
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(
-                        Icons.arrow_back_ios_new,
-                        size: 20,
-                        color: Color(0xff101010),
-                      ),
-                    ),
-                  ),
-                ),
+                const AppBackButton(),
 
                 SizedBox(height: 15),
 
@@ -67,7 +52,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xff434C6D),
+                    color: AppColors.navy,
                   ),
                 ),
 
@@ -82,7 +67,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                     fontSize: 14,
                     fontWeight: FontWeight.w400,
                     height: 1.6,
-                    color: Color(0xff8E8EA9),
+                    color: AppColors.hintText,
                   ),
                 ),
 
@@ -96,7 +81,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                       height: 55.06,
                       width: 78.04,
                       decoration: BoxDecoration(
-                        border: Border.all(color: Color(0x665A669066)),
+                        border: Border.all(color: AppColors.borderMuted),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: DropdownButtonHideUnderline(
@@ -106,7 +91,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                           icon: Icon(
                             Icons.keyboard_arrow_down,
                             size: 18,
-                            color: Color(0xff434C6D),
+                            color: AppColors.navy,
                           ),
                           padding: EdgeInsets.symmetric(horizontal: 10),
                           items: [
@@ -134,39 +119,30 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
 
                     // Phone Number
                     Expanded(
-                      child: TextField(
+                      child: AppTextField(
                         controller: phoneController,
                         keyboardType: TextInputType.phone,
-                        cursorColor: Color(0x665A669066),
-                        decoration: InputDecoration(
-                          labelText: 'Phone Number',
-
-                          floatingLabelBehavior: FloatingLabelBehavior.auto,
-                          labelStyle: TextStyle(
-                            color: Color(0xffA3A8C0),
-                            fontSize: 12,
-                          ),
-                          floatingLabelStyle: TextStyle(
-                            color: Color(0xff8E8EA9),
-                            fontSize: 14,
-                            fontWeight: FontWeight.w400,
-                          ),
-                          filled: true,
-
-                          fillColor: Color(0xffD9D9D9),
-                          contentPadding: EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 16,
-                          ),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
-                            borderSide: BorderSide(color: Color(0x665A669066)),
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(7),
-                            borderSide: BorderSide(color: Color(0xffB9C0D5)),
-                          ),
+                        cursorColor: AppColors.borderMuted,
+                        labelText: 'Phone Number',
+                        floatingLabelBehavior: FloatingLabelBehavior.auto,
+                        labelStyle: TextStyle(
+                          color: AppColors.labelMuted,
+                          fontSize: 12,
                         ),
+                        floatingLabelStyle: TextStyle(
+                          color: AppColors.hintText,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w400,
+                        ),
+                        filled: true,
+                        fillColor: AppColors.scaffoldBg,
+                        contentPadding: EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 16,
+                        ),
+                        enabledBorderColor: AppColors.borderMuted,
+                        focusedBorderColor: AppColors.borderLight,
+                        focusedBorderRadius: 7,
                       ),
                     ),
                   ],
@@ -175,35 +151,11 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                 SizedBox(height: 56),
 
                 // Next Button
-                SizedBox(
-                  width: 268,
-                  height: 65,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const VerifyCodeView(),
-                        ),
-                      );
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Color(0xffD75D72),
-                      foregroundColor: Colors.white,
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(60),
-                      ),
-                    ),
-                    child: Text(
-                      'Next',
-                      style: TextStyle(
-                        color: Color(0xffFFFFFF),
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
+                AppButton(
+                  text: 'Next',
+                  onPressed: () {
+                    goTo(page: const VerifyCodeView(), keepHistory: true);
+                  },
                 ),
               ],
             ),

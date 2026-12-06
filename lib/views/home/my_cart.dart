@@ -1,3 +1,4 @@
+import 'package:cosmetics_1/features/cart/ui/cart_screen.dart';
 import 'package:flutter/material.dart';
 
 class MyCartView extends StatelessWidget {
@@ -5,8 +6,6 @@ class MyCartView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Text('Ahmed Mahmoud'),
-    );
+    return const CartScreen();
   }
 }

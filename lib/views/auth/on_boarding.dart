@@ -1,17 +1,19 @@
 import 'dart:math';
 
+import 'package:cosmetics_1/core/design/app_colors.dart';
 import 'package:cosmetics_1/core/logic/helper_methods.dart';
+import 'package:cosmetics_1/core/widgets/app_button.dart';
 import 'package:cosmetics_1/views/auth/login.dart';
 import 'package:flutter/material.dart';
 
-class On_BoardngView extends StatefulWidget {
-  const On_BoardngView({super.key});
+class OnBoardingView extends StatefulWidget {
+  const OnBoardingView({super.key});
 
   @override
-  State<On_BoardngView> createState() => On_BoardngViewState();
+  State<OnBoardingView> createState() => _OnBoardingViewState();
 }
 
-class On_BoardngViewState extends State<On_BoardngView> {
+class _OnBoardingViewState extends State<OnBoardingView> {
 
   final pages = [
     _Model(
@@ -38,9 +40,15 @@ class On_BoardngViewState extends State<On_BoardngView> {
   final controller = PageController(initialPage: 0);
 
   @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xffD9D9D9),
+      backgroundColor: AppColors.scaffoldBg,
       body: Stack(
         alignment: AlignmentDirectional.bottomCenter,
         children: [
@@ -126,7 +134,7 @@ class On_BoardngViewState extends State<On_BoardngView> {
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xff434C6D),
+                  color: AppColors.navy,
                 ),
               ),
               SizedBox(height: 5),
@@ -136,70 +144,66 @@ class On_BoardngViewState extends State<On_BoardngView> {
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w400,
-                  color: Color(0xff434C6D),
+                  color: AppColors.navy,
                 ),
               ),
 
               SizedBox(height: 24),
 
-              Container(
-                padding: EdgeInsets.all(9),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: .10),
-                  borderRadius: BorderRadius.circular(20),
-                  // boxShadow: [
-                  //   BoxShadow(blurRadius: 6),
-                  //   BoxShadow(
-                  //     offset: Offset(0, 3),
-                  //     blurRadius: 4,
-                  //     color: Colors.white.withValues(alpha: .25),
-                  //     blurStyle: BlurStyle.inner,
-                  //   ),
-                  //   BoxShadow(
-                  //     offset: Offset(0, -3),
-                  //     blurRadius: 4,
-                  //     color: Colors.black.withValues(alpha: .25),
-                  //     blurStyle: BlurStyle.inner,
-                  //   ),
-                  // ],
-                ),
-                child: FloatingActionButton(
+              if (currentPage == pages.length - 1)
+                AppButton(
+                  text: "let's start!",
+                  backgroundColor: AppColors.navy,
                   onPressed: () {
-                    if (currentPage == pages.length - 1) {
-                      goTo(page: LoginView());
-                    } else {
+                    goTo(page: const LoginView());
+                  },
+                )
+              else
+                Container(
+                  padding: EdgeInsets.all(9),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: .10),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: FloatingActionButton(
+                    onPressed: () {
                       currentPage++;
 
                       controller.animateToPage(
                         currentPage,
-                        duration: Duration(milliseconds: 1000),
-                        curve: Curves.linear,
+                        duration: Duration(milliseconds: 500),
+                        curve: Curves.easeInOut,
                       );
 
                       setState(() {});
-                    }
-                  },
-                  elevation: 0,
-                  backgroundColor: Color(0xff434C6D),
-                  child: Icon(Icons.arrow_forward_ios, color: Colors.white),
+                    },
+                    elevation: 0,
+                    backgroundColor: AppColors.navy,
+                    child: Icon(Icons.arrow_forward_ios, color: Colors.white),
+                  ),
                 ),
-              ),
 
               SizedBox(height: 120),
             ],
           ),
-          Positioned(
-            top: 50,
-            right: 20,
-            child: Text(
-              'Skip',
-              style: TextStyle(
-                color: Color(0xff434C6D),
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
+          if (currentPage < pages.length - 1)
+            Positioned(
+              top: 50,
+              right: 20,
+              child: TextButton(
+                onPressed: () {
+                  goTo(page: const LoginView());
+                },
+                child: const Text(
+                  'Skip',
+                  style: TextStyle(
+                    color: AppColors.navy,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ),
             ),
-          ),
         ],
       ),
     );

@@ -1,6 +1,8 @@
 import 'package:cosmetics_1/core/design/app_colors.dart';
 import 'package:cosmetics_1/features/cart/logic/cart_cubit.dart';
 import 'package:cosmetics_1/features/cart/logic/cart_state.dart';
+import 'package:cosmetics_1/features/home/logic/home_cubit.dart';
+import 'package:cosmetics_1/features/home/logic/home_state.dart';
 import 'package:cosmetics_1/views/home/category.dart';
 import 'package:cosmetics_1/views/home/home.dart';
 import 'package:cosmetics_1/views/home/my_cart.dart';
@@ -24,6 +26,15 @@ class _HomeViewState extends State<HomeView> {
   final icons = ['home.svg', 'category.svg', 'my_cart.svg', 'profile.svg'];
 
   final pages = [HomePage(), CategoryView(), MyCartView(), ProfileView()];
+
+  @override
+  void initState() {
+    super.initState();
+    final homeCubit = context.read<HomeCubit>();
+    if (homeCubit.state is HomeInitial) {
+      homeCubit.loadHomeData();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

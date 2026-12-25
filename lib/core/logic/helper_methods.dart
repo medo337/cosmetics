@@ -3,6 +3,10 @@ import 'package:flutter/material.dart';
 
 final navKey = GlobalKey<NavigatorState>();
 
+String normalizePhone(String phone) {
+  return phone.trim().replaceAll(' ', '');
+}
+
 void goTo({required Widget page, bool keepHistory = false, int? seconds}) {
   void action() {
     Navigator.of(navKey.currentContext!).pushAndRemoveUntil(

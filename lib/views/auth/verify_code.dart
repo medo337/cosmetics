@@ -1,17 +1,85 @@
+import 'dart:async';
+
 import 'package:cosmetics_1/core/design/app_colors.dart';
 import 'package:cosmetics_1/core/logic/helper_methods.dart';
 import 'package:cosmetics_1/core/widgets/app_button.dart';
+import 'package:cosmetics_1/features/auth/logic/auth_cubit.dart';
+import 'package:cosmetics_1/features/auth/logic/auth_state.dart';
+import 'package:cosmetics_1/views/auth/login.dart';
 import 'package:cosmetics_1/views/view.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class RegisterVerifyCodeView extends StatefulWidget {
-  const RegisterVerifyCodeView({super.key});
+  final String countryCode;
+  final String phoneNumber;
+
+  const RegisterVerifyCodeView({
+    super.key,
+    required this.countryCode,
+    required this.phoneNumber,
+  });
 
   @override
   State<RegisterVerifyCodeView> createState() => _RegisterVerifyCodeViewState();
 }
 
 class _RegisterVerifyCodeViewState extends State<RegisterVerifyCodeView> {
+  final _code1Controller = TextEditingController();
+  final _code2Controller = TextEditingController();
+  final _code3Controller = TextEditingController();
+  final _code4Controller = TextEditingController();
+
+  static const int _initialSeconds = 36;
+  int _remainingSeconds = _initialSeconds;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _startTimer();
+  }
+
+  void _startTimer() {
+    _timer?.cancel();
+    setState(() {
+      _remainingSeconds = _initialSeconds;
+    });
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (_remainingSeconds <= 1) {
+        timer.cancel();
+        if (mounted) {
+          setState(() {
+            _remainingSeconds = 0;
+          });
+        }
+      } else if (mounted) {
+        setState(() {
+          _remainingSeconds--;
+        });
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _code1Controller.dispose();
+    _code2Controller.dispose();
+    _code3Controller.dispose();
+    _code4Controller.dispose();
+    super.dispose();
+  }
+
+  String get _formattedTime {
+    final seconds = _remainingSeconds.toString().padLeft(2, '0');
+    return '0:$seconds';
+  }
+
+  String get _otpCode =>
+      '${_code1Controller.text}${_code2Controller.text}${_code3Controller.text}${_code4Controller.text}'
+          .trim();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -20,7 +88,7 @@ class _RegisterVerifyCodeViewState extends State<RegisterVerifyCodeView> {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              SizedBox(height: 40),
+              const SizedBox(height: 40),
               Center(
                 child: Image.asset(
                   'assets/images/splash.png',
@@ -28,8 +96,8 @@ class _RegisterVerifyCodeViewState extends State<RegisterVerifyCodeView> {
                   width: 67,
                 ),
               ),
-              SizedBox(height: 40),
-              Text(
+              const SizedBox(height: 40),
+              const Text(
                 'Verify Code',
                 style: TextStyle(
                   color: AppColors.navy,
@@ -37,16 +105,19 @@ class _RegisterVerifyCodeViewState extends State<RegisterVerifyCodeView> {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              SizedBox(height: 40),
+              const SizedBox(height: 40),
               Text(
-                'We just sent a 4-digit verification code to\n your email amramer522@gmail.com. Enter\n the code in the box below to continue.',
-                style: TextStyle(
+                'We just sent a 4-digit verification code to\n'
+                '${widget.countryCode} ${widget.phoneNumber}. Enter the code\n'
+                'in the box below to continue.',
+                textAlign: TextAlign.center,
+                style: const TextStyle(
                   color: AppColors.hintText,
                   fontSize: 14,
                   fontWeight: FontWeight.w400,
                 ),
               ),
-              SizedBox(height: 40),
+              const SizedBox(height: 40),
               Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: Padding(
@@ -55,7 +126,7 @@ class _RegisterVerifyCodeViewState extends State<RegisterVerifyCodeView> {
                     onTap: () {
                       Navigator.pop(context);
                     },
-                    child: Text(
+                    child: const Text(
                       'Edit the number',
                       style: TextStyle(
                         color: AppColors.primaryPink,
@@ -66,157 +137,117 @@ class _RegisterVerifyCodeViewState extends State<RegisterVerifyCodeView> {
                   ),
                 ),
               ),
-              SizedBox(height: 20,),
+              const SizedBox(height: 20),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  SizedBox(
-                    height: 33,
-                    width: 33,
-                    child: TextField(
-                      textAlign: TextAlign.center,
-                      keyboardType: TextInputType.number,
-                      maxLength: 1,
-                      decoration: InputDecoration(
-                        counterText: '',
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8),
-                          borderSide: BorderSide(
-                            color: AppColors.accentPink,
-                          ),
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8),
-                          borderSide: BorderSide(
-                            color: AppColors.accentPink,
-                          )
-                        )
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 12,),
-                  SizedBox(
-                    height: 33,
-                    width: 33,
-                    child: TextField(
-                      textAlign: TextAlign.center,
-                      keyboardType: TextInputType.number,
-                      maxLength: 1,
-                      decoration: InputDecoration(
-                          counterText: '',
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
-                            borderSide: BorderSide(
-                              color: AppColors.accentPink,
-                            ),
-                          ),
-                          enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8),
-                              borderSide: BorderSide(
-                                color: AppColors.accentPink,
-                              )
-                          )
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 12,),
-                  SizedBox(
-                    height: 33,
-                    width: 33,
-                    child: TextField(
-                      textAlign: TextAlign.center,
-                      keyboardType: TextInputType.number,
-                      maxLength: 1,
-                      decoration: InputDecoration(
-                          counterText: '',
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
-                            borderSide: BorderSide(
-                              color: AppColors.accentPink,
-                            ),
-                          ),
-                          enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8),
-                              borderSide: BorderSide(
-                                color: AppColors.accentPink,
-                              )
-                          )
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 12,),
-                  SizedBox(
-                    height: 33,
-                    width: 33,
-                    child: TextField(
-                      textAlign: TextAlign.center,
-                      keyboardType: TextInputType.number,
-                      maxLength: 1,
-                      decoration: InputDecoration(
-                          counterText: '',
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
-                            borderSide: BorderSide(
-                              color: AppColors.accentPink,
-                            ),
-                          ),
-                          enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8),
-                              borderSide: BorderSide(
-                                color: AppColors.accentPink,
-                              )
-                          )
-                      ),
-                    ),
-                  ),
-          
+                  _otpBox(_code1Controller),
+                  const SizedBox(width: 12),
+                  _otpBox(_code2Controller),
+                  const SizedBox(width: 12),
+                  _otpBox(_code3Controller),
+                  const SizedBox(width: 12),
+                  _otpBox(_code4Controller),
                 ],
               ),
-              SizedBox(height: 43,),
+              const SizedBox(height: 43),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 13),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-          
-                    RichText(
-                      text: const TextSpan(
-                        children: [
-                          TextSpan(
-                            text: "Didn't receive a code? ",
+                    Row(
+                      children: [
+                        const Text(
+                          "Didn't receive a code? ",
+                          style: TextStyle(
+                            color: AppColors.navy,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: _remainingSeconds == 0
+                              ? () {
+                                  context.read<AuthCubit>().resendOtp(
+                                        countryCode: widget.countryCode,
+                                        phoneNumber: widget.phoneNumber,
+                                      );
+                                  _startTimer();
+                                }
+                              : null,
+                          child: Text(
+                            'Resend',
                             style: TextStyle(
-                              color: AppColors.navy,
+                              color: _remainingSeconds == 0
+                                  ? AppColors.primaryPink
+                                  : AppColors.resendPink,
                               fontSize: 12,
-                              fontWeight: FontWeight.w500
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
-                          TextSpan(
-                            text: 'Resend',
-                            style: TextStyle(
-                              color: AppColors.resendPink,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-          
-                    const Text(
-                      '0:36',
-                      style: TextStyle(
+                    Text(
+                      _formattedTime,
+                      style: const TextStyle(
                         color: AppColors.mutedText,
                         fontSize: 10,
                       ),
                     ),
                   ],
                 ),
-          
               ),
-              SizedBox(height: 113,),
-              AppButton(
-                text: 'Done',
-                onPressed: () {
-                  showAccountActivatedDialog(context);
+              const SizedBox(height: 113),
+              BlocConsumer<AuthCubit, AuthState>(
+                listenWhen: (_, _) =>
+                    ModalRoute.of(context)?.isCurrent == true,
+                listener: (context, state) {
+                  if (state is VerifyOtpSuccess) {
+                    showAccountActivatedDialog(
+                      context,
+                      hasTokens: state.hasTokens,
+                    );
+                  } else if (state is ResendOtpSuccess) {
+                    ScaffoldMessenger.of(context)
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(
+                        const SnackBar(
+                          content: Text('Verification code resent'),
+                        ),
+                      );
+                  } else if (state is AuthError) {
+                    ScaffoldMessenger.of(context)
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(
+                        SnackBar(content: Text(state.message)),
+                      );
+                  }
+                },
+                builder: (context, state) {
+                  return AppButton(
+                    text: 'Done',
+                    isLoading: state is AuthLoading,
+                    onPressed: () {
+                      final otp = _otpCode;
+                      if (otp.length != 4) {
+                        ScaffoldMessenger.of(context)
+                          ..hideCurrentSnackBar()
+                          ..showSnackBar(
+                            const SnackBar(
+                              content: Text('Please enter the 4-digit code'),
+                            ),
+                          );
+                        return;
+                      }
+                      context.read<AuthCubit>().verifyOtp(
+                            countryCode: widget.countryCode,
+                            phoneNumber: widget.phoneNumber,
+                            otpCode: otp,
+                          );
+                    },
+                  );
                 },
               ),
             ],
@@ -226,7 +257,35 @@ class _RegisterVerifyCodeViewState extends State<RegisterVerifyCodeView> {
     );
   }
 
-  void showAccountActivatedDialog(BuildContext context) {
+  Widget _otpBox(TextEditingController controller) {
+    return SizedBox(
+      height: 45,
+      width: 45,
+      child: TextField(
+        controller: controller,
+        textAlign: TextAlign.center,
+        keyboardType: TextInputType.number,
+        maxLength: 1,
+        decoration: InputDecoration(
+          counterText: '',
+          contentPadding: EdgeInsets.zero,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8),
+            borderSide: const BorderSide(color: AppColors.accentPink),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8),
+            borderSide: const BorderSide(color: AppColors.accentPink),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void showAccountActivatedDialog(
+    BuildContext context, {
+    required bool hasTokens,
+  }) {
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -291,7 +350,11 @@ class _RegisterVerifyCodeViewState extends State<RegisterVerifyCodeView> {
                   text: 'Go to home',
                   height: 60,
                   onPressed: () {
-                    goTo(page: const HomeView());
+                    if (hasTokens) {
+                      goTo(page: const HomeView());
+                    } else {
+                      goTo(page: const LoginView());
+                    }
                   },
                 ),
               ],

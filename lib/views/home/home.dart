@@ -1,8 +1,9 @@
 import 'package:cosmetics_1/core/design/app_colors.dart';
-import 'package:cosmetics_1/features/cart/data/cart_item.dart';
-import 'package:cosmetics_1/features/cart/logic/cart_cubit.dart';
-import 'package:cosmetics_1/features/cart/logic/cart_state.dart';
-import 'package:cosmetics_1/features/home/data/product_model.dart';
+import 'package:cosmetics_1/core/widgets/app_button.dart';
+import 'package:cosmetics_1/features/home/logic/home_cubit.dart';
+import 'package:cosmetics_1/features/home/logic/home_state.dart';
+import 'package:cosmetics_1/features/home/ui/product_card.dart';
+import 'package:cosmetics_1/features/home/ui/sliders_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
@@ -15,229 +16,210 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomeViewState extends State<HomePage> {
-  final list1 = Product.topRatedProducts;
-  final list2 = Product.mostOrderedProducts;
+  final _searchController = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SingleChildScrollView(
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(13),
-            child: Column(
-              children: [
-                TextFormField(
-                  cursorColor: AppColors.navy,
-                  decoration: InputDecoration(
-                    hintText: "Search",
-                    hintStyle: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.hintText,
-                    ),
-                    suffixIcon: IconButton(
-                      onPressed: () {},
-                      icon: SvgPicture.asset(
-                        "assets/icons/search-icon.svg",
-                        fit: BoxFit.scaleDown,
+      backgroundColor: AppColors.scaffoldBg,
+      body: SafeArea(
+        child: BlocBuilder<HomeCubit, HomeState>(
+          builder: (context, state) {
+            if (state is HomeLoading || state is HomeInitial) {
+              return const Center(
+                child: CircularProgressIndicator(color: AppColors.primaryPink),
+              );
+            }
+
+            if (state is HomeError) {
+              return Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        state.message,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          color: AppColors.navy,
+                        ),
                       ),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(25),
-                      borderSide: BorderSide(color: AppColors.searchBorder),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(color: AppColors.searchBorder),
-                      borderRadius: BorderRadius.circular(25),
-                    ),
-                  ),
-                ),
-                SizedBox(height: 13),
-                Image.asset("assets/images/image_cosmatics_home.png"),
-                SizedBox(height: 26),
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Text(
-                    "Top rated products",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.navy,
-                    ),
-                  ),
-                ),
-                SizedBox(height: 14),
-                GridView.builder(
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    crossAxisSpacing: 15,
-                    mainAxisSpacing: 15,
-                    childAspectRatio: .7,
-                  ),
-                  itemBuilder: (context, index) => _Items(model: list1[index]),
-                  itemCount: list1.length,
-                ),
-                SizedBox(height: 42),
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Text(
-                    "Most ordered Products",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.navy,
-                    ),
-                  ),
-                ),
-                SizedBox(height: 16),
-                GridView.builder(
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    crossAxisSpacing: 15,
-                    mainAxisSpacing: 15,
-                    childAspectRatio: .7,
-                  ),
-                  itemBuilder: (context, index) => _Items(model: list2[index]),
-                  itemCount: list2.length,
-                ),
-                SizedBox(height: 77),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Items extends StatelessWidget {
-  final Product model;
-
-  const _Items({required this.model});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 240,
-      width: 176,
-      padding: EdgeInsets.all(8),
-      decoration: BoxDecoration(
-        color: AppColors.scaffoldBg,
-        borderRadius: BorderRadius.circular(8),
-        boxShadow: [
-          BoxShadow(color: Colors.black12, blurRadius: 8, offset: Offset(0, 3)),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Stack(
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(4),
-                  bottom: Radius.circular(4),
-                ),
-                child: Image.asset(
-                  model.img,
-                  height: 169,
-                  width: 161,
-                  fit: BoxFit.cover,
-                ),
-              ),
-              Positioned(
-                right: 6,
-                top: 6,
-                child: Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    Container(
-                      height: 32,
-                      width: 32,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: IconButton(
+                      const SizedBox(height: 16),
+                      AppButton(
+                        text: 'Retry',
+                        width: 180,
+                        height: 48,
                         onPressed: () {
-                          context.read<CartCubit>().addItem(
-                            CartItem(
-                              id: model.id,
-                              name: model.title,
-                              image: model.img,
-                              price: model.price,
-                            ),
-                          );
-                          ScaffoldMessenger.of(context)
-                            ..hideCurrentSnackBar()
-                            ..showSnackBar(
-                              SnackBar(
-                                content: Text('${model.title} added to cart'),
-                                duration: const Duration(seconds: 1),
-                              ),
-                            );
+                          context.read<HomeCubit>().loadHomeData();
                         },
-                        icon: SvgPicture.asset("assets/icons/my_cart.svg"),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }
+
+            final loaded = state as HomeLoaded;
+            final filteredProducts = _query.isEmpty
+                ? loaded.products
+                : loaded.products
+                    .where(
+                      (p) => p.nameEn.toLowerCase().contains(_query),
+                    )
+                    .toList();
+
+            // Temporary split until the API provides top-rated/most-ordered flags.
+            final topRated = filteredProducts.take(4).toList();
+            final mostOrdered = filteredProducts.skip(4).toList();
+
+            return RefreshIndicator(
+              color: AppColors.primaryPink,
+              onRefresh: () => context.read<HomeCubit>().loadHomeData(),
+              child: CustomScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                slivers: [
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(13, 13, 13, 0),
+                    sliver: SliverToBoxAdapter(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          TextFormField(
+                            controller: _searchController,
+                            cursorColor: AppColors.navy,
+                            onChanged: (value) {
+                              setState(() {
+                                _query = value.trim().toLowerCase();
+                              });
+                            },
+                            decoration: InputDecoration(
+                              hintText: 'Search',
+                              hintStyle: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w500,
+                                color: AppColors.hintText,
+                              ),
+                              suffixIcon: IconButton(
+                                onPressed: () {},
+                                icon: SvgPicture.asset(
+                                  'assets/icons/search-icon.svg',
+                                  fit: BoxFit.scaleDown,
+                                ),
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(25),
+                                borderSide: const BorderSide(
+                                  color: AppColors.searchBorder,
+                                ),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderSide: const BorderSide(
+                                  color: AppColors.searchBorder,
+                                ),
+                                borderRadius: BorderRadius.circular(25),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 13),
+                          if (_query.isEmpty) ...[
+                            SlidersBanner(sliders: loaded.sliders),
+                            const SizedBox(height: 26),
+                          ],
+                          if (filteredProducts.isEmpty)
+                            const Padding(
+                              padding: EdgeInsets.symmetric(vertical: 48),
+                              child: Center(
+                                child: Text(
+                                  'No products match your search',
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: AppColors.hintText,
+                                  ),
+                                ),
+                              ),
+                            )
+                          else ...[
+                            const Text(
+                              'Top rated products',
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.navy,
+                              ),
+                            ),
+                            const SizedBox(height: 14),
+                          ],
+                        ],
                       ),
                     ),
-                    Positioned(
-                      top: -4,
-                      right: -4,
-                      child: BlocBuilder<CartCubit, CartState>(
-                        builder: (context, state) {
-                          if (state.totalCount == 0) {
-                            return const SizedBox.shrink();
-                          }
-                          return Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 4,
-                              vertical: 1,
-                            ),
-                            decoration: const BoxDecoration(
-                              color: AppColors.primaryPink,
-                              shape: BoxShape.circle,
-                            ),
-                            child: Text(
-                              '${state.totalCount}',
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 9,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          );
-                        },
+                  ),
+                  if (topRated.isNotEmpty)
+                    SliverPadding(
+                      padding: const EdgeInsets.symmetric(horizontal: 13),
+                      sliver: SliverGrid(
+                        delegate: SliverChildBuilderDelegate(
+                          (context, index) =>
+                              ProductCard(product: topRated[index]),
+                          childCount: topRated.length,
+                        ),
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          crossAxisSpacing: 15,
+                          mainAxisSpacing: 15,
+                          childAspectRatio: 0.68,
+                        ),
+                      ),
+                    ),
+                  if (mostOrdered.isNotEmpty) ...[
+                    const SliverPadding(
+                      padding: EdgeInsets.fromLTRB(13, 32, 13, 16),
+                      sliver: SliverToBoxAdapter(
+                        child: Text(
+                          'Most ordered Products',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.navy,
+                          ),
+                        ),
+                      ),
+                    ),
+                    SliverPadding(
+                      padding: const EdgeInsets.symmetric(horizontal: 13),
+                      sliver: SliverGrid(
+                        delegate: SliverChildBuilderDelegate(
+                          (context, index) =>
+                              ProductCard(product: mostOrdered[index]),
+                          childCount: mostOrdered.length,
+                        ),
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          crossAxisSpacing: 15,
+                          mainAxisSpacing: 15,
+                          childAspectRatio: 0.68,
+                        ),
                       ),
                     ),
                   ],
-                ),
+                  const SliverToBoxAdapter(
+                    child: SizedBox(height: 88),
+                  ),
+                ],
               ),
-            ],
-          ),
-          SizedBox(height: 3),
-          Text(
-            model.title,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: AppColors.navy,
-            ),
-          ),
-          SizedBox(height: 3),
-          Text(
-            "\$44.99",
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.bold,
-              color: AppColors.priceText,
-            ),
-          ),
-        ],
+            );
+          },
+        ),
       ),
     );
   }

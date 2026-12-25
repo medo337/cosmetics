@@ -1,9 +1,9 @@
 import 'package:cosmetics_1/core/design/app_colors.dart';
-import 'package:cosmetics_1/core/logic/helper_methods.dart';
-import 'package:cosmetics_1/features/auth/logic/auth_cubit.dart';
-import 'package:cosmetics_1/features/cart/logic/cart_cubit.dart';
-import 'package:cosmetics_1/features/home/logic/home_cubit.dart';
-import 'package:cosmetics_1/views/auth/splash.dart';
+import 'package:cosmetics_1/core/utils/helper_methods.dart';
+import 'package:cosmetics_1/features/auth/viewmodel/auth_cubit.dart';
+import 'package:cosmetics_1/features/cart/viewmodel/cart_cubit.dart';
+import 'package:cosmetics_1/features/home/viewmodel/home_cubit.dart';
+import 'package:cosmetics_1/features/onboarding/view/splash_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
